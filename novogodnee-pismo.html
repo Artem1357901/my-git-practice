@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Письмо Деду Морозу</title>
+<style>
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+:root {
+  color-scheme: dark;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  color: #fff7e7;
+  background: #0a2729;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background:
+    radial-gradient(ellipse at 50% 0%, #24594e 0%, transparent 65%),
+    linear-gradient(#102f32, #071d24);
+}
+
+button, input { font: inherit; }
+
+button {
+  cursor: pointer;
+  border: 0;
+  border-radius: 14px;
+  padding: 15px 23px;
+  font-weight: bold;
+  transition: transform .18s, background .18s;
+}
+
+button:hover { transform: translateY(-2px); }
+button:active { transform: translateY(1px); }
+
+button:focus-visible, input:focus-visible {
+  outline: 3px solid #f7c975;
+  outline-offset: 5px;
+}
+
+.primary {
+  background: #f0cb87;
+  color: #30261c;
+  box-shadow: 0 5px 22px #0003;
+}
+
+.secondary {
+  background: #ffffff12;
+  color: #fff7e7;
+  border: 1px solid #ffffff30;
+}
+
+main {
+  position: relative;
+  z-index: 2;
+  max-width: 760px;
+  margin: auto;
+  padding: 55px 22px 170px;
+}
+
+header { text-align: center; margin-bottom: 30px; }
+
+.stamp {
+  display: inline-block;
+  font-size: 42px;
+  margin-bottom: 12px;
+  filter: drop-shadow(0 5px 12px #0004);
+}
+
+h1 {
+  font-family: Georgia, serif;
+  font-weight: normal;
+  font-size: clamp(36px, 7vw, 62px);
+  letter-spacing: -.045em;
+  line-height: 1.1;
+  margin: 0 0 17px;
+}
+
+header p {
+  max-width: 480px;
+  margin: auto;
+  color: #bfd3c9;
+  line-height: 1.6;
+}
+
+.card {
+  padding: clamp(24px, 6vw, 42px);
+  background: #153d3be8;
+  border: 1px solid #8da78d55;
+  border-radius: 25px;
+  box-shadow: 0 25px 65px #0004;
+}
+
+.intro { text-align: center; }
+.intro p { line-height: 1.75; color: #d6e0d3; }
+.intro .primary { margin-top: 13px; }
+
+.small {
+  font-size: 14px;
+  color: #b2c9bd;
+  line-height: 1.6;
+}
+
+.step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 13px;
+}
+
+#progress-text { margin: 0; color: #c3d7ca; }
+
+progress {
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ffffff16;
+}
+
+progress::-webkit-progress-bar { background: #ffffff16; }
+progress::-webkit-progress-value { background: #edc680; }
+progress::-moz-progress-bar { background: #edc680; }
+
+label {
+  display: block;
+  font-size: clamp(23px, 5vw, 32px);
+  margin: 30px 0 10px;
+  line-height: 1.3;
+}
+
+#hint {
+  color: #c0d3c5;
+  min-height: 46px;
+  line-height: 1.6;
+  margin: 0 0 20px;
+}
+
+input {
+  width: 100%;
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #aac5af77;
+  border-radius: 12px;
+  background: #071f25aa;
+  color: #fff8e9;
+  font-size: 22px;
+}
+
+input::placeholder { color: #87a29a; }
+
+#error {
+  min-height: 23px;
+  color: #ffc5ac;
+  margin: 10px 0;
+  font-size: 14px;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.actions .primary { flex-grow: 1; }
+
+.paper {
+  background: #fff7e8;
+  color: #373428;
+  border-radius: 8px;
+  padding: clamp(24px, 6vw, 45px);
+  box-shadow: 0 16px 40px #0004;
+  position: relative;
+}
+
+.paper::before {
+  content: "";
+  display: block;
+  height: 5px;
+  margin: -5px 0 25px;
+  background: repeating-linear-gradient(
+    135deg, #a3413c 0 12px, #fff7e8 12px 24px,
+    #427464 24px 36px, #fff7e8 36px 48px
+  );
+}
+
+.paper h2 {
+  font-family: Georgia, serif;
+  font-size: 29px;
+  font-weight: normal;
+  margin: 0 0 25px;
+  color: #8f3432;
+}
+
+#letter {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: Georgia, serif;
+  font-size: clamp(19px, 4vw, 24px);
+  line-height: 1.8;
+}
+
+#letter mark {
+  background: #efd39b66;
+  color: inherit;
+  border-radius: 4px;
+  padding: 1px 3px;
+}
+
+#result-message { min-height: 22px; }
+.footer-note { text-align: center; margin-top: 22px; }
+
+.snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 3;
+}
+
+.flake {
+  position: absolute;
+  top: -25px;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: #fff;
+  opacity: var(--opacity);
+  animation: snowfall var(--duration) linear infinite;
+  animation-delay: var(--delay);
+}
+
+@keyframes snowfall {
+  from { transform: translate3d(0, -25px, 0); }
+  to { transform: translate3d(var(--drift), 110vh, 0); }
+}
+
+.landscape {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 135px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hill {
+  position: absolute;
+  width: 140%;
+  height: 130px;
+  left: -20%;
+  bottom: -85px;
+  background: #c9ddd7;
+  border-radius: 50% 50% 0 0;
+  box-shadow: 0 -12px 0 #8fb5ac55;
+}
+
+.trees {
+  position: absolute;
+  bottom: 25px;
+  left: 4%;
+  right: 4%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 58px;
+  opacity: .7;
+}
+
+.deer-route {
+  position: absolute;
+  bottom: 22px;
+  left: -95px;
+  animation: travel 23s linear infinite;
+}
+
+.deer {
+  display: inline-block;
+  font-size: 72px;
+  transform: scaleX(-1);
+  animation: trot .55s ease-in-out infinite alternate;
+  filter: drop-shadow(0 6px 3px #143b3a35);
+}
+
+@keyframes travel {
+  from { left: -95px; }
+  to { left: calc(100% + 20px); }
+}
+
+@keyframes trot {
+  from { transform: scaleX(-1) translateY(0) rotate(-3deg); }
+  to { transform: scaleX(-1) translateY(-11px) rotate(3deg); }
+}
+
+@media (max-width: 480px) {
+  main { padding-top: 30px; }
+  .card { border-radius: 20px; }
+  .actions button { flex: 1 1 100%; }
+  .trees { font-size: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flake { animation: none; display: none; }
+  .deer-route { animation: none; left: 70%; }
+  .deer { animation: none; }
+  button { transition: none; }
+}
+
+@media print {
+  :root { color-scheme: light; }
+  body { background: white; }
+  header, .snow, .landscape, .actions, .footer-note,
+  #result-message, #intro, #game { display: none !important; }
+  main { max-width: none; padding: 0; }
+  .paper { box-shadow: none; background: white; }
+  #letter mark { background: transparent; }
+}
+</style>
+</head>
+
+<body>
+<div class="snow" id="snow" aria-hidden="true"></div>
+
+<main>
+  <header>
+    <span class="stamp" aria-hidden="true">✉️</span>
+    <h1>Дед Мороз, тут такое дело…</h1>
+    <p>Добавь несколько слов и узнай, какое приключение
+      случилось с твоим новогодним письмом.</p>
+  </header>
+
+  <section id="intro" class="card intro">
+    <p>Мы уже приготовили письмо. Осталось заполнить
+      пропуски — но сам сюжет пока секрет.</p>
+    <p>Отвечай на вопросы. Чем неожиданнее слова,
+      тем веселее получится история.</p>
+    <button class="primary" id="start" type="button">
+      Написать письмо
+    </button>
+    <p class="small">15 случайных сюжетов · 8 слов в каждом</p>
+  </section>
+
+  <section id="game" class="card" hidden aria-label="Добавление слов">
+    <div class="step-top">
+      <p id="progress-text"></p>
+      <span aria-hidden="true">❄</span>
+    </div>
+    <progress id="progress" max="8" value="1"
+      aria-label="Прогресс заполнения"></progress>
+
+    <form id="word-form">
+      <label for="word" id="question"></label>
+      <p id="hint"></p>
+      <input id="word" type="text" maxlength="100"
+        autocomplete="off" spellcheck="true"
+        aria-describedby="hint error" required>
+      <p id="error" role="status"></p>
+
+      <div class="actions">
+        <button class="secondary" id="back" type="button">
+          Назад
+        </button>
+        <button class="primary" id="next" type="submit">
+          Дальше
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <section id="result" hidden aria-label="Готовое письмо">
+    <div class="paper">
+      <h2>Дорогой Дедушка Мороз!</h2>
+      <div id="letter"></div>
+    </div>
+    <div class="actions">
+      <button class="primary" id="again" type="button">
+        Ещё одно письмо
+      </button>
+      <button class="secondary" id="edit" type="button">
+        Изменить слова
+      </button>
+      <button class="secondary" id="print" type="button">
+        Распечатать
+      </button>
+    </div>
+    <p id="result-message" class="small" role="status"></p>
+  </section>
+
+  <p class="small footer-note">
+    Новогодняя почта принимает даже самые странные пожелания.
+  </p>
+</main>
+
+<div class="landscape" aria-hidden="true">
+  <div class="trees"><span>🌲</span><span>🌲</span></div>
+  <div class="hill"></div>
+  <div class="deer-route"><span class="deer">🦌</span></div>
+</div>
+
+<script>
+"use strict";
+
+const questions = [
+  {
+    label: "Какой? Назови прилагательное",
+    hint: "В мужском роде. Например: пушистый, загадочный, хрустящий.",
+    placeholder: "Какой?",
+    example: "пушистый"
+  },
+  {
+    label: "Кто или что?",
+    hint: "Одно существительное в начальной форме. Например: хомяк, утюг, директор.",
+    placeholder: "Кто или что?",
+    example: "хомяк"
+  },
+  {
+    label: "Где всё происходит?",
+    hint: "Ответь целиком на вопрос «где?». Например: в холодильнике, на Луне, под партой.",
+    placeholder: "Где?",
+    example: "в холодильнике"
+  },
+  {
+    label: "Что делать?",
+    hint: "Глагол в начальной форме. Например: танцевать, хрюкать, программировать.",
+    placeholder: "Что делать?",
+    example: "танцевать"
+  },
+  {
+    label: "Что можно съесть?",
+    hint: "Название еды в начальной форме. Например: оливье, пельмени, бутерброд.",
+    placeholder: "Какая еда?",
+    example: "оливье"
+  },
+  {
+    label: "Сколько?",
+    hint: "Любое целое число от 1 до 9999.",
+    placeholder: "Например, 42",
+    example: "42"
+  },
+  {
+    label: "Что ты скажешь в неожиданной ситуации?",
+    hint: "Короткая фраза. Например: «Я так и планировала!» или «А можно без контрольной?»",
+    placeholder: "Твоя реплика",
+    example: "Я так и планировала!"
+  },
+  {
+    label: "Какой подарок хочется получить?",
+    hint: "Название в начальной форме. Например: новый телефон, дракон, годовой запас сна.",
+    placeholder: "Мой подарок",
+    example: "дракон"
+  }
+];
+
+// В каждом сюжете используются все восемь ответов.
+const stories = [
+`В этом году у меня появился новогодний помощник. Его официальное имя — «{0} {1}». Он живёт {2} и умеет только одно: {3}.
+
+Вчера он перепутал список подарков с меню. Теперь в графе «главное желание» у всех написано «{4}», а доставка назначена на {5} января.
+
+На все вопросы помощник отвечает: «{6}».
+
+Поэтому моё настоящее желание передаю лично: {7}. Пожалуйста, не отдавай посылку помощнику. Он уже надел на себя весь упаковочный скотч.`,
+
+`Пишу тебе из секретного штаба. Он находится {2}. Пароль для входа — «{4}».
+
+Мы поймали подозреваемого по кличке «{0} {1}». Он пытался {3} рядом с ёлкой и утверждал, что это часть праздничной программы.
+
+При нём нашли {5} одинаковых списков желаний. В каждом было написано: «{7}».
+
+Когда мы спросили, кому всё это нужно, он сказал: «{6}».
+
+Дедушка, проверь, пожалуйста: кажется, кто-то пытается заказать подарок оптом. Возможно, это я. Но доказательств пока нет.`,
+
+`Вчера моя ёлка объявила, что устала работать деревом. Теперь её сценический псевдоним — «{0} {1}».
+
+Она хочет выступать {2}, а главным номером программы будет {3}. Билеты продаются за еду. В кассе принимают только «{4}».
+
+На первый концерт уже записались {5} снеговиков. На вопрос о пожарной безопасности ёлка отвечает: «{6}».
+
+Пока она собирается на гастроли, можно мне подарок — {7}? А то под ёлку класть уже ничего нельзя: там гримёрка.`,
+
+`В этом году я попытался наладить отношения с холодильником. Теперь на его дверце написано: «{0} {1}».
+
+В полночь он сам решил {3}. Для этого пришлось перенести празднование: встречаемся {2}.
+
+Внутри холодильника обнаружена странная записка: «{4} — это состояние души». Рядом лежит счёт за {5} праздничных банкетов.
+
+Когда я спросил, кто будет платить, из морозилки донеслось: «{6}».
+
+Поэтому подари мне, пожалуйста, вот что: {7}. И если можно, поговори с холодильником. Он требует отдельный стул за столом.`,
+
+`Твои олени приехали к нам на стажировку. Их новый руководитель — «{0} {1}».
+
+Первое занятие проходит {2}. Вместо взлёта они дружно учатся {3}. Пока получается только у одного, и тот делает вид, что так и надо.
+
+На обед у них «{4}». После обеда все {5} минут лежат и обсуждают карьеру.
+
+На предложение вернуться к работе слышно только: «{6}».
+
+Моё желание на Новый год — {7}. Если олени не захотят везти, просто оставь у двери. Я сам встречу. Только не говори им, что это ещё одна доставка.`,
+
+`Меня назначили главным по новогоднему настроению. В удостоверении написано: «{0} {1}».
+
+Рабочее место оборудовали {2}. По инструкции нужно каждые полчаса {3}, а при появлении грустного человека выдавать ему продукт под названием «{4}».
+
+За смену ко мне пришли {5} человек. Все спрашивали, где выходной. Я действовал строго по инструкции и говорил: «{6}».
+
+Прошу выдать мне служебный подарок: {7}. Без него настроение уже заканчивается, а до праздника ещё мыть посуду.`,
+
+`Сегодня снеговик во дворе зарегистрировал собственную фирму. Называется она «{0} {1}».
+
+Офис находится {2}. Основная услуга — {3}. Клиентам обещают результат за один снежный ком.
+
+Вместо денег фирма принимает «{4}». Уже поступило {5} заказов, хотя сайт пока нарисован палкой на снегу.
+
+Девиз компании: «{6}».
+
+Я вложил в стартап свою морковку. Теперь очень надеюсь получить дивиденды. А от тебя жду подарок: {7}. Снеговик обещал не включать его в отчётность.`,
+
+`Я случайно оказался ведущим новогоднего телевидения. Название канала — «{0} {1}».
+
+Прямой эфир идёт {2}. По сценарию мне надо {3}, пока за кадром торжественно объявляют слово «{4}».
+
+Уже {5} зрителей попросили повтор. Один даже позвонил и сказал: «{6}».
+
+Теперь меня пригласили вести прогноз погоды. Но я умею предсказывать только одно: очень хочется подарок — {7}.
+
+Если принесёшь, объявлю в эфире, что на всей планете ожидается резкое потепление настроения.`,
+
+`Праздник чуть не сорвался: гирлянда решила стать искусственным интеллектом. Первым делом она назвала себя «{0} {1}».
+
+Теперь она живёт {2} и вместо мигания предлагает всем {3}.
+
+На любой вопрос о смысле жизни выдаёт ответ: «{4}». Мы проверили {5} раз. Ответ не меняется.
+
+Когда я попробовал выключить её из розетки, гирлянда сказала: «{6}».
+
+Дедушка, мне нужен подарок — {7}. Если гирлянда спросит, скажи, что это обновление системы. Иначе она опять начнёт командовать чайником.`,
+
+`Сегодня у нас состоялся суд над последним мандарином. Судья представился: «{0} {1}».
+
+Заседание проходит {2}. Подсудимого обвиняют в том, что после него всем захотелось {3}.
+
+Главная улика — продукт «{4}», найденный на месте происшествия. Свидетели давали показания {5} минут, но потом всё равно съели улики.
+
+Последнее слово мандарина: «{6}».
+
+Дело закрыто за отсутствием самого мандарина. Прошу доставить мне подарок: {7}. И ещё адвоката. Кажется, следующим будут судить меня за конфеты.`,
+
+`Я записался на курсы новогоднего волшебства. Преподаватель — «{0} {1}».
+
+Практику мы проходим {2}. Первое заклинание должно было заставить меня {3}, но вместо этого появился плакат с надписью «{4}».
+
+Второе заклинание превратило {5} снежинок в уведомления «пора отдохнуть».
+
+На экзамене я уверенно произнёс: «{6}». Преподаватель задумался и тоже пошёл отдыхать.
+
+Поэтому подарок заказываю обычным способом: {7}. Самостоятельно колдовать его пока страшно. В прошлый раз вместо носков появился налоговый инспектор.`,
+
+`Наша новогодняя вечеринка внезапно превратилась в космическую экспедицию. Корабль называется «{0} {1}».
+
+Стартовая площадка расположена {2}. Чтобы включить двигатель, экипаж должен одновременно начать {3}.
+
+Топливо — «{4}». По расчётам его хватит на {5} оборотов вокруг ёлки.
+
+Первое сообщение внеземной цивилизации звучало так: «{6}». Подозреваю, это соседи снизу.
+
+Доставь мне, пожалуйста, подарок — {7}. Только на Землю. Мы уже приземлились, потому что удлинитель закончился.`,
+
+`В этом году подарки решили поменяться с людьми местами. Председатель собрания — «{0} {1}».
+
+Собрание проходит {2}. Коробки требуют, чтобы мы начали {3}, а потом красиво завязали на себе банты.
+
+На праздничный стол они заказали блюдо «{4}». Человекам разрешили присутствовать, но только по {5} минут.
+
+На мой вопрос «А кто здесь главный?» коробки хором ответили: «{6}».
+
+Дедушка, моё желание — {7}. Только объясни подарку заранее, что я хозяин дома. А то меня уже пытаются поставить под ёлку.`,
+
+`Наш новогодний поезд немного сбился с маршрута. На табло вместо номера написано «{0} {1}».
+
+Сейчас мы стоим {2}. Машинист говорит, что для отправления нужно {3}. Пассажиры пробуют, но поезд пока только смеётся.
+
+В вагоне-ресторане осталось одно блюдо: «{4}». Его торжественно несут через весь состав уже {5} минут.
+
+Объявление по громкой связи: «{6}».
+
+Если будешь пролетать мимо, передай подарок — {7}. И, пожалуйста, забери машиниста на минутку. Он ищет руль.`,
+
+`Я решил провести Новый год спокойно. Для этого создал план с названием «{0} {1}».
+
+По плану нужно находиться {2}, ни о чём не переживать и иногда {3}.
+
+Праздничное меню состоит из одного пункта: «{4}». Гостей не приглашал, но пришли {5} человек. Все уверяют, что их позвал салат.
+
+Вместо приветствия я сказал: «{6}». Гости решили, что это начало конкурса.
+
+Дедушка, подари мне вот что: {7}. А ещё объясни гостям, что конкурс уже закончился. Они до сих пор пытаются выиграть мой диван.`
+];
+
+const get = id => document.getElementById(id);
+const answers = Array(questions.length).fill("");
+let step = 0;
+let storyIndex = -1;
+
+function randomInteger(limit) {
+  if (!globalThis.crypto?.getRandomValues) {
+    return Math.floor(Math.random() * limit);
+  }
+  const array = new Uint32Array(1);
+  const ceiling = 4294967296 - (4294967296 % limit);
+  do {
+    crypto.getRandomValues(array);
+  } while (array[0] >= ceiling);
+  return array[0] % limit;
+}
+
+function chooseStory() {
+  // Все 15 вариантов доступны. Два одинаковых подряд не выпадают.
+  const draw = randomInteger(
+    storyIndex < 0 ? stories.length : stories.length - 1
+  );
+  storyIndex = storyIndex < 0 || draw < storyIndex ? draw : draw + 1;
+}
+
+function showScreen(id) {
+  for (const name of ["intro", "game", "result"]) {
+    get(name).hidden = name !== id;
+  }
+}
+
+function showQuestion() {
+  const question = questions[step];
+  get("question").textContent = question.label;
+  get("hint").textContent = question.hint;
+  get("progress-text").textContent =
+    `Слово ${step + 1} из ${questions.length}`;
+  get("progress").value = step + 1;
+  get("word").type = step === 5 ? "number" : "text";
+
+  if (step === 5) {
+    get("word").min = "1";
+    get("word").max = "9999";
+    get("word").step = "1";
+  } else {
+    get("word").removeAttribute("min");
+    get("word").removeAttribute("max");
+    get("word").removeAttribute("step");
+  }
+
+  get("word").value = answers[step];
+  get("word").placeholder = question.placeholder;
+  get("back").hidden = step === 0;
+  get("next").textContent =
+    step === questions.length - 1 ? "Открыть письмо ✉" : "Дальше";
+  get("error").textContent = "";
+  showScreen("game");
+  get("word").focus();
+}
+
+function startGame() {
+  chooseStory();
+  answers.fill("");
+  step = 0;
+  showQuestion();
+}
+
+function cleanAnswer(value) {
+  return value.trim().replace(/\s+/g, " ");
+}
+
+function revealLetter() {
+  const letter = get("letter");
+  letter.replaceChildren();
+
+  const template = stories[storyIndex];
+  const pattern = /\{([0-7])\}/g;
+  let end = 0;
+  let match;
+
+  while ((match = pattern.exec(template)) !== null) {
+    letter.append(document.createTextNode(template.slice(end, match.index)));
+    const word = document.createElement("mark");
+    word.textContent = answers[Number(match[1])];
+    letter.append(word);
+    end = pattern.lastIndex;
+  }
+
+  letter.append(document.createTextNode(
+    template.slice(end) + "\n\nС надеждой на новогоднее чудо,\nтвой автор этого письма."
+  ));
+
+  get("result-message").textContent = "";
+  showScreen("result");
+  get("again").focus();
+}
+
+get("start").addEventListener("click", startGame);
+get("again").addEventListener("click", startGame);
+
+get("word-form").addEventListener("submit", event => {
+  event.preventDefault();
+  const value = cleanAnswer(get("word").value);
+
+  if (!value) {
+    get("error").textContent = "Добавь слово или короткий ответ.";
+    get("word").focus();
+    return;
+  }
+
+  if (value.length > 100) {
+    get("error").textContent = "Сократи ответ до 100 символов.";
+    return;
+  }
+
+  if (step === 5) {
+    const number = Number(value);
+    if (!Number.isInteger(number) || number < 1 || number > 9999) {
+      get("error").textContent = "Нужно целое число от 1 до 9999.";
+      return;
+    }
+  }
+
+  answers[step] = value;
+
+  if (step < questions.length - 1) {
+    step += 1;
+    showQuestion();
+  } else {
+    revealLetter();
+  }
+});
+
+get("back").addEventListener("click", () => {
+  answers[step] = cleanAnswer(get("word").value);
+  if (step > 0) step -= 1;
+  showQuestion();
+});
+
+get("edit").addEventListener("click", () => {
+  step = 0;
+  showQuestion();
+});
+
+get("print").addEventListener("click", () => window.print());
+
+function createSnow() {
+  const snow = get("snow");
+  for (let index = 0; index < 48; index += 1) {
+    const flake = document.createElement("i");
+    flake.className = "flake";
+    flake.style.left = `${Math.random() * 100}%`;
+    flake.style.setProperty("--size", `${2 + Math.random() * 5}px`);
+    flake.style.setProperty("--opacity", .2 + Math.random() * .6);
+    flake.style.setProperty("--duration", `${9 + Math.random() * 15}s`);
+    flake.style.setProperty("--delay", `${-Math.random() * 24}s`);
+    flake.style.setProperty("--drift", `${Math.random() * 100 - 50}px`);
+    snow.append(flake);
+  }
+}
+
+createSnow();
+</script>
+</body>
+</html>
